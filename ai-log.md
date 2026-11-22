@@ -11,3 +11,4 @@ I used AI a few times during E2 when I got stuck. It helped me understand CSS va
 # E3 – AI Log
 
 It was my first time adding more JavaScript functionality to my website. I used ChatGPT when I got stuck with the menu filter and needed help understanding the code. After that, I tested the filter and improved the design.
+I also used ChatGPT for help with form validation, saving form data using localStorage and creating the Quick Links popover. I tested the features.
