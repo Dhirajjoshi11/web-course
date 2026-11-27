@@ -5,11 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Explore the menu at Leipomo-kahvila Voisilmä.">
-
+    <title>Our Menu | Leipomo-kahvila Voisilmä</title>
     <link rel="stylesheet" href="style.css">
     <script src="app.js" defer></script>
-
-    <title>Our Menu | Leipomo-kahvila Voisilmä</title>
 </head>
 
 <body>
@@ -80,125 +78,23 @@
             </div>
 
             <p id="menu-status" role="status" aria-live="polite">
-                Showing all 11 menu items.
+                Loading menu...
             </p>
 
         </search>
+
         <section class="menu-section">
+            <h2>Our Menu Items</h2>
 
-            <h2>Sweet Treats and Pastries</h2>
-
-            <ul class="menu-grid">
-
-                <li data-category="sweet">
-                    <p>
-                        <strong>Cinnamon Roll</strong> –
-                        <span class="price">€3.50</span>
-                    </p>
-                    <p>A soft, freshly baked roll with cinnamon filling.</p>
-                </li>
-
-                <li data-category="sweet">
-                    <p>
-                        <strong>Blueberry Muffin</strong> –
-                        <span class="price">€3.00</span>
-                    </p>
-                    <p>A delicious muffin filled with blueberries.</p>
-                </li>
-
-                <li data-category="sweet">
-                    <p>
-                        <strong>Butter Croissant</strong> –
-                        <span class="price">€3.20</span>
-                    </p>
-                    <p>A golden and flaky buttery pastry.</p>
-                </li>
-
-                <li data-category="sweet">
-                    <p>
-                        <strong>Chocolate Cake</strong> –
-                        <span class="price">€4.50</span>
-                    </p>
-                    <p>A delicious chocolate treat.</p>
-                </li>
-
+            <ul class="menu-grid" id="menu-list" aria-busy="true">
+               
             </ul>
-
         </section>
-        <section class="menu-section">
 
-            <h2>Fresh Bakes</h2>
+        <button type="button" id="show-more" hidden>
+            Show more
+        </button>
 
-            <ul class="menu-grid">
-
-                <li data-category="fresh">
-                    <p>
-                        <strong>Cheese Pastry</strong> –
-                        <span class="price">€3.80</span>
-                    </p>
-                    <p>A golden pastry with cheese filling.</p>
-                </li>
-
-                <li data-category="fresh">
-                    <p>
-                        <strong>Ham Sandwich</strong> –
-                        <span class="price">€6.50</span>
-                    </p>
-                    <p>A fresh sandwich with ham, cheese and salad.</p>
-                </li>
-
-                <li data-category="fresh">
-                    <p>
-                        <strong>Vegetable Pie</strong> –
-                        <span class="price">€4.80</span>
-                    </p>
-                    <p>A savoury pie filled with vegetables.</p>
-                </li>
-
-            </ul>
-
-        </section>
-        <section class="menu-section">
-
-            <h2>Coffee and Drinks</h2>
-
-            <ul class="menu-grid">
-
-                <li data-category="drinks">
-                    <p>
-                        <strong>Fresh Coffee</strong> –
-                        <span class="price">€3.00</span>
-                    </p>
-                    <p>A warm cup of freshly prepared coffee.</p>
-                </li>
-
-                <li data-category="drinks">
-                    <p>
-                        <strong>Tea</strong> –
-                        <span class="price">€2.80</span>
-                    </p>
-                    <p>A comforting cup of tea.</p>
-                </li>
-
-                <li data-category="drinks">
-                    <p>
-                        <strong>Hot Chocolate</strong> –
-                        <span class="price">€3.80</span>
-                    </p>
-                    <p>A warm chocolate drink.</p>
-                </li>
-
-                <li data-category="drinks">
-                    <p>
-                        <strong>Fresh Juice</strong> –
-                        <span class="price">€3.50</span>
-                    </p>
-                    <p>A refreshing fruit juice.</p>
-                </li>
-
-            </ul>
-
-        </section>
 
     </main>
 
