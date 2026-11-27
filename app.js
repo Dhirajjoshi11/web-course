@@ -1,4 +1,6 @@
+
 const filterButtons = document.querySelectorAll('[data-filter]');
+
 for (const button of filterButtons) {
     button.addEventListener('click', () => {
         for (const other of filterButtons) {
@@ -7,13 +9,23 @@ for (const button of filterButtons) {
                 String(other === button)
             );
         }
+
         const filter = button.dataset.filter;
         const cards = document.querySelectorAll('.menu-grid li');
+
         for (const card of cards) {
             const category = card.dataset.category;
+            const isVegan = card.dataset.vegan === 'true';
 
-            card.hidden = !(filter === 'all' || category === filter);
+            if (filter === 'all') {
+                card.hidden = false;
+            } else if (filter === 'vegan') {
+                card.hidden = !isVegan;
+            } else {
+                card.hidden = category !== filter;
+            }
         }
+
         const sections = document.querySelectorAll('.menu-section');
 
         for (const section of sections) {
@@ -23,9 +35,11 @@ for (const button of filterButtons) {
 
             section.hidden = visibleItems.length === 0;
         }
+
         const visibleCards = document.querySelectorAll(
             '.menu-grid li:not([hidden])'
         );
+
         const menuStatus = document.querySelector('#menu-status');
 
         menuStatus.textContent =

@@ -1,6 +1,10 @@
 
 /******Main Design ***/
 
+html {
+    scrollbar-gutter: stable;
+}
+
 :root {
     /* Customer  demand colours */
     --color-forest: #1F3D2B;

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -15,8 +14,7 @@
 
     <header>
         <div class="brand">
-            <img src="images/voisilma-logo.png"
-                 alt="Voisilmä bakery-café logo">
+            <img src="images/voisilma-logo.png" alt="Voisilmä bakery-café logo">
 
             <div class="brand-text">
                 <h1>Leipomo-kahvila Voisilmä</h1>
@@ -30,6 +28,16 @@
                 <li><a href="about.html">About Us</a></li>
                 <li><a href="listing.html">Our Menu</a></li>
                 <li><a href="contact.html" aria-current="page">Contact</a></li>
+                <li class="quick-links">
+                    <button type="button" popovertarget="quick-links-menu">
+                        Quick Links
+                    </button>
+                    <ul id="quick-links-menu" popover>
+                        <li><a href="listing.html">View Our Menu</a></li>
+                        <li><a href="contact.html">Order a cake</a></li>
+                        <li><a href="about.html">About Our Bakery</a></li>
+                    </ul>
+                </li>
             </ul>
         </nav>
     </header>
@@ -38,7 +46,8 @@
 
         <h2>Contact Us</h2>
 
-        <p>We would be happy to hear from you. Contact us if you have questions about our bakery, menu or cake orders.</p>
+        <p>We would be happy to hear from you. Contact us if you have questions about our bakery, menu or cake orders.
+        </p>
 
         <h2>Our Location</h2>
 
@@ -82,35 +91,23 @@
 
                 <p>
                     <label for="customer-name">Full Name:</label>
-                    <input type="text"
-                    id="customer-name"
-                    name="customer-name"
-                    autocomplete="name"
-                    required
-                    aria-describedby="customer-name-error">
+                    <input type="text" id="customer-name" name="customer-name" autocomplete="name" required
+                        aria-describedby="customer-name-error">
                     <span id="customer-name-error" class="error-message"></span>
                 </p>
 
                 <p>
                     <label for="email">Email Address:</label>
-                    <input type="email"
-                    id="email"
-                    name="email"
-                    autocomplete="email"
-                    required
-                    aria-describedby="email-error">
+                    <input type="email" id="email" name="email" autocomplete="email" required
+                        aria-describedby="email-error">
                     <span id="email-error" class="error-message"></span>
 
                 </p>
 
                 <p>
                     <label for="phone">Phone Number:</label>
-                    <input type="tel"
-                     id="phone"
-                      name="phone"
-                        autocomplete="tel"
-                       required
-                       aria-describedby="phone-error">
+                    <input type="tel" id="phone" name="phone" autocomplete="tel" required
+                        aria-describedby="phone-error">
                     <span id="phone-error" class="error-message"></span>
                 </p>
             </fieldset>
@@ -120,10 +117,7 @@
 
                 <p>
                     <label for="cake-type">Choose a Cake:</label>
-                    <select id="cake-type"
-                    name="cake-type"
-                    required
-                    aria-describedby="cake-type-error">
+                    <select id="cake-type" name="cake-type" required aria-describedby="cake-type-error">
                         <option value="">Select a cake</option>
                         <option value="chocolate">Chocolate Cake</option>
                         <option value="strawberry">Strawberry Cake</option>
@@ -135,10 +129,7 @@
 
                 <p>
                     <label for="cake-size">Cake Size:</label>
-                    <select id="cake-size"
-                    name="cake-size"
-                    required
-                    aria-describedby="cake-size-error">
+                    <select id="cake-size" name="cake-size" required aria-describedby="cake-size-error">
                         <option value="">Select a size</option>
                         <option value="small">Small (4–6 people)</option>
                         <option value="medium">Medium (8–12 people)</option>
@@ -149,41 +140,31 @@
 
                 <p>
                     <label for="pickup-date">Preferred Pickup Date:</label>
-                    <input type="date"
-                     id="pickup-date"
-                     name="pickup-date"
-                     required
-                     aria-describedby="pickup-date-error">
+                    <input type="date" id="pickup-date" name="pickup-date" required
+                        aria-describedby="pickup-date-error">
                     <span id="pickup-date-error" class="error-message"></span>
                 </p>
 
                 <p>
                     <label for="cake-message">Cake Message:</label>
-                    <textarea id="cake-message"
-                     name="cake-message"
-                     rows="4"
-                     aria-describedby="cake-message-error"></textarea>
+                    <textarea id="cake-message" name="cake-message" rows="4"
+                        aria-describedby="cake-message-error"></textarea>
                     <span id="cake-message-error" class="error-message"></span>
                 </p>
 
                 <p>
                     <label for="additional-info">Additional Information:</label>
-                    <textarea id="additional-info"
-                     name="additional-info"
-                     rows="4"
-                     aria-describedby="additional-info-error"></textarea>
+                    <textarea id="additional-info" name="additional-info" rows="4"
+                        aria-describedby="additional-info-error"></textarea>
                     <span id="additional-info-error" class="error-message"></span>
                 </p>
             </fieldset>
 
             <p>
-                <input type="checkbox"
-                id="confirm-details"
-                 name="confirm-details"
-                 required
-                 aria-describedby="confirm-details-error">
+                <input type="checkbox" id="confirm-details" name="confirm-details" required
+                    aria-describedby="confirm-details-error">
                 <label for="confirm-details">
-                 I confirm that the information provided is correct.
+                    I confirm that the information provided is correct.
                 </label>
                 <span id="confirm-details-error" class="error-message"></span>
             </p>
@@ -202,4 +183,5 @@
     </footer>
 
 </body>
+
 </html>
