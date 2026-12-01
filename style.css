@@ -669,3 +669,22 @@ button:focus-visible {
         color: #17251D;
     }
 }
+.home-menu a:link,
+.home-menu a:visited {
+    color: var(--color-forest);
+}
+
+.home-menu a:hover {
+    color: var(--color-mustard);
+}
+
+@media (prefers-color-scheme: dark) {
+    .home-menu a:link,
+    .home-menu a:visited {
+        color: #F7F3E8;
+    }
+
+    .home-menu a:hover {
+        color: #C8902E;
+    }
+}
