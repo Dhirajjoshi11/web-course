@@ -17,3 +17,9 @@ I also used ChatGPT for help with form validation, saving form data using localS
 # E4 – AI Log
 
 I used AI to understand API integration, loading data, error handling and pagination. I tested the features and made changes to improve my website.
+
+# E5 – AI Log
+
+I used ChatGPT to help me understand React, TypeScript, components and routing. I also got help with connecting the course API and building features such as search, filters, item details and the order page.
+
+I faced some challenges with deployment and making React work alongside my existing website. AI helped me understand the problems, but I tested the features and made changes myself. This assignment helped me learn more about React and how it differs from traditional JavaScript.
