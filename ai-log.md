@@ -23,3 +23,7 @@ I used AI to understand API integration, loading data, error handling and pagina
 I used ChatGPT to help me understand React, TypeScript, components and routing. I also got help with connecting the course API and building features such as search, filters, item details and the order page.
 
 I faced some challenges with deployment and making React work alongside my existing website. AI helped me understand the problems, but I tested the features and made changes myself. This assignment helped me learn more about React and how it differs from traditional JavaScript.
+
+## Live Task – Campaign Feature
+
+Used AI for guidance and troubleshooting while implementing and testing the campaign feature.

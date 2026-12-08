@@ -442,7 +442,51 @@ if (showMoreButton) {
     });
 }
 
-// Start loading the menu on the listing page
 if (menuList) {
     loadMenuPage();
 }
+
+async function loadCampaign() {
+    const promo = document.querySelector('#promo');
+    if (!promo) return;
+
+    try {
+        const url = `${API_BASE}/promo?customer=${CUSTOMER_NUMBER}`;
+        const campaign = await getJSON(url);
+        promo.dataset.id = campaign.id;
+        const title = document.querySelector('#promo-title');
+
+        if (campaign.title) {
+            title.textContent = campaign.title;
+        } else {
+            title.remove();
+        }
+
+        document.querySelector('#promo-text').textContent =
+            campaign.text ?? '';
+
+        const button = document.querySelector('#promo-button');
+        const code = document.querySelector('#promo-code');
+        const storageKey = `promo-revealed-${campaign.id}`;
+
+        function revealCode() {
+            code.textContent = campaign.code;
+            promo.dataset.revealed = 'true';
+            button.remove();
+            localStorage.setItem(storageKey, 'true');
+        }
+
+        if (localStorage.getItem(storageKey) === 'true') {
+            revealCode();
+        } else {
+            promo.dataset.revealed = 'false';
+            button.addEventListener('click', revealCode);
+        }
+
+    } catch (error) {
+        promo.remove();
+        console.error('Campaign API error:', error);
+    }
+}
+
+loadCampaign();
