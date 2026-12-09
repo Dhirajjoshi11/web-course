@@ -14,22 +14,48 @@ type ItemPageProps = {
 };
 
 export default function ItemPage({ items, status, onAdd }: ItemPageProps) {
-  // Read the item ID from the URL.
   const { id } = useParams();
 
-  if (status === 'loading') return <p className="status">Loading…</p>;
-  if (status === 'error') return <p className="status is-error">The menu could not be loaded.</p>;
+  if (status === 'loading') {
+    return <p className="status">Loading…</p>;
+  }
 
-  const item = items.find((i) => String(i.id) === id);
-  if (!item) return <NotFound />;
+  if (status === 'error') {
+    return (
+      <p className="status is-error">
+        The menu could not be loaded.
+      </p>
+    );
+  }
+
+  const item = items.find(
+    (entry) => entry && String(entry.id) === id,
+  );
+
+  if (!item) {
+    return <NotFound />;
+  }
+
+  const name =
+    typeof item.name === 'string' && item.name.trim()
+      ? item.name
+      : 'Menu item';
+
+  const price =
+    typeof item.price === 'number' && Number.isFinite(item.price)
+      ? item.price
+      : null;
+
+  const diets = Array.isArray(item.diets) ? item.diets : [];
 
   return (
     <article>
-      <h1>{item.name}</h1>
-      <p className="card__price">{formatPrice(item.price)}</p>
+      <h1>{name}</h1>
 
-      {item.diets.length > 0 && (
-        <p>{item.diets.map(dietLabel).join(', ')}</p>
+      <p className="card__price">{formatPrice(price)}</p>
+
+      {diets.length > 0 && (
+        <p>{diets.map(dietLabel).join(', ')}</p>
       )}
 
       <p>

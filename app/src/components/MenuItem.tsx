@@ -11,20 +11,35 @@ type MenuItemProps = {
 };
 
 export default function MenuItem({ item, onAdd }: MenuItemProps) {
+  const name =
+    typeof item?.name === 'string' && item.name.trim()
+      ? item.name
+      : 'Menu item';
+
+  const id = typeof item?.id === 'string' ? item.id : '';
+  const price =
+    typeof item?.price === 'number' && Number.isFinite(item.price)
+      ? item.price
+      : null;
+
+  const diets = Array.isArray(item?.diets) ? item.diets : [];
+
   return (
     <li className="card">
       <div className="card__text">
         <h3 className="card__name">
-          <Link to={`/item/${item.id}`}>{item.name}</Link>
+          <Link to={`/item/${encodeURIComponent(id)}`}>
+            {name}
+          </Link>
         </h3>
 
-        <p className={item.price === null ? 'card__price is-ask' : 'card__price'}>
-          {formatPrice(item.price)}
+        <p className={price === null ? 'card__price is-ask' : 'card__price'}>
+          {formatPrice(price)}
         </p>
 
-        {item.diets.length > 0 && (
+        {diets.length > 0 && (
           <p>
-            {item.diets.map((diet) => (
+            {diets.map((diet) => (
               <span key={diet} className="badge">
                 {dietLabel(diet)}
               </span>
@@ -39,7 +54,7 @@ export default function MenuItem({ item, onAdd }: MenuItemProps) {
         onClick={() => onAdd(item)}
       >
         Add to order
-        <span className="visually-hidden">: {item.name}</span>
+        <span className="visually-hidden">: {name}</span>
       </button>
     </li>
   );

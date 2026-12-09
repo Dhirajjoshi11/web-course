@@ -19,6 +19,7 @@ export default function Shop() {
 
   const [items, setItems] = useState<Item[]>([]);
   const [status, setStatus] = useState<Status>('loading');
+  const [errorMessage, setErrorMessage] = useState('');
 
   const [order, setOrder] = useState<Item[]>([]);
 
@@ -28,14 +29,28 @@ export default function Shop() {
 
     const ctrl = new AbortController();
 
+    setStatus('loading');
+    setErrorMessage('');
+
     getItems(customer, ctrl.signal)
       .then((data) => {
         setItems(data);
+        setErrorMessage('');
         setStatus('ready');
       })
       .catch((error: unknown) => {
-        if (error instanceof Error && error.name === 'AbortError') return;
+        if (error instanceof Error && error.name === 'AbortError') {
+          return;
+        }
+
         console.error(error);
+
+        setErrorMessage(
+          error instanceof Error
+            ? error.message
+            : 'The menu could not be loaded.',
+        );
+
         setStatus('error');
       });
 
@@ -44,12 +59,14 @@ export default function Shop() {
 
   // Add an item to the order.
   function addToOrder(item: Item) {
-    setOrder([...order, item]);
+    setOrder((currentOrder) => [...currentOrder, item]);
   }
 
   // Remove an item from the order.
   function removeFromOrder(index: number) {
-    setOrder(order.filter((_, i) => i !== index));
+    setOrder((currentOrder) =>
+      currentOrder.filter((_, i) => i !== index),
+    );
   }
 
   return (
@@ -83,6 +100,7 @@ export default function Shop() {
               <MenuPage
                 items={items}
                 status={status}
+                errorMessage={errorMessage}
                 onAdd={addToOrder}
               />
             }
