@@ -1,25 +1,60 @@
 
 // The menu view: filter buttons, search box and the cards.
 
-import { useState } from 'react';
+import { use, useState } from 'react';
+import { CustomerContext } from '../CustomerContext';
+import { useMenu } from '../hooks/useMenu';
 import type { Filter, Item } from '../types';
-import type { Status } from '../Shop';
 import FilterBar from '../components/FilterBar';
 import Search from '../components/Search';
 import MenuList from '../components/MenuList';
 
 type MenuPageProps = {
-  items: Item[];
-  status: Status;
-  errorMessage: string;
   onAdd: (item: Item) => void;
 };
 
-export default function MenuPage({ items, status, errorMessage, onAdd }: MenuPageProps) {
+export default function MenuPage({ onAdd }: MenuPageProps) {
+  const customer = use(CustomerContext);
+  const menuQuery = useMenu(customer);
+
   const [filter, setFilter] = useState<Filter>('all');
   const [text, setText] = useState('');
 
-  // Calculated from items, filter and search text.
+  if (menuQuery.isPending) {
+    return (
+      <>
+        <h1>Today’s menu</h1>
+        <p className="status">Loading the menu…</p>
+      </>
+    );
+  }
+
+  if (menuQuery.isError) {
+    const errorMessage = menuQuery.error instanceof Error
+      ? menuQuery.error.message
+      : 'The menu could not be loaded.';
+
+    return (
+      <>
+        <h1>Today’s menu</h1>
+        <p className="status is-error" role="alert">
+          {errorMessage.toLowerCase().includes('busy')
+            ? 'The server is busy. Please try again later.'
+            : 'The menu could not be loaded. Please try again later.'}
+        </p>
+
+        <button
+          type="button"
+          onClick={() => menuQuery.refetch()}
+        >
+          Try again
+        </button>
+      </>
+    );
+  }
+
+  const items = menuQuery.data ?? [];
+
   const query = text.trim().toLowerCase();
 
   const shown = items.filter((item) => {
@@ -40,26 +75,15 @@ export default function MenuPage({ items, status, errorMessage, onAdd }: MenuPag
 
       <Search text={text} onText={setText} />
 
-      {status === 'loading' && (
-        <p className="status">Loading the menu…</p>
+      {items.length === 0 ? (
+        <p>No menu items are available right now.</p>
+      ) : (
+        <MenuList items={shown} onAdd={onAdd} />
       )}
 
-      {status === 'error' && (
-        <p className="status is-error" role="alert">
-          {errorMessage.toLowerCase().includes('busy')
-            ? 'The server is busy. Please try again later.'
-            : 'The menu could not be loaded. Please try again later.'}
-        </p>
-      )}
-
-      {status === 'ready' && (
-        <>
-          <MenuList items={shown} onAdd={onAdd} />
-          <p role="status">
-            Showing {shown.length} of {items.length}.
-          </p>
-        </>
-      )}
+      <p role="status">
+        Showing {shown.length} of {items.length}.
+      </p>
     </>
   );
 }

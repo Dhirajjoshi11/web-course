@@ -1,35 +1,41 @@
 
 // One item's own page: /item/bun, /item/soup …
 
+import { use } from 'react';
 import { Link, useParams } from 'react-router';
+import { CustomerContext } from '../CustomerContext';
+import { useMenu } from '../hooks/useMenu';
 import type { Item } from '../types';
-import type { Status } from '../Shop';
 import { formatPrice, dietLabel } from '../format';
 import NotFound from './NotFound';
 
 type ItemPageProps = {
-  items: Item[];
-  status: Status;
   onAdd: (item: Item) => void;
 };
 
-export default function ItemPage({ items, status, onAdd }: ItemPageProps) {
+export default function ItemPage({ onAdd }: ItemPageProps) {
   const { id } = useParams();
+  const customer = use(CustomerContext);
+  const menuQuery = useMenu(customer);
 
-  if (status === 'loading') {
+  if (menuQuery.isPending) {
     return <p className="status">Loading…</p>;
   }
 
-  if (status === 'error') {
+  if (menuQuery.isError) {
     return (
       <p className="status is-error">
-        The menu could not be loaded.
+        {menuQuery.error instanceof Error
+          ? menuQuery.error.message
+          : 'The menu could not be loaded.'}
       </p>
     );
   }
 
+  const items = menuQuery.data ?? [];
+
   const item = items.find(
-    (entry) => entry && String(entry.id) === id,
+    (entry) => String(entry.id) === id,
   );
 
   if (!item) {

@@ -18,59 +18,44 @@ type Page = {
   next?: unknown;
 };
 
-// Wait before retrying, while allowing cancellation.
-function wait(milliseconds: number, signal: AbortSignal): Promise<void> {
-  return new Promise((resolve, reject) => {
-    if (signal.aborted) {
-      reject(new DOMException('Aborted', 'AbortError'));
-      return;
-    }
+// Error returned by the course API.
+export class ApiError extends Error {
+  status: number;
+  retryAfter?: number;
 
-    const timer = setTimeout(() => {
-      signal.removeEventListener('abort', handleAbort);
-      resolve();
-    }, milliseconds);
+  constructor(status: number, retryAfter?: number) {
+    super(
+      status === 429
+        ? 'The server is busy. Please try again later.'
+        : `HTTP ${status}`,
+    );
 
-    function handleAbort() {
-      clearTimeout(timer);
-      reject(new DOMException('Aborted', 'AbortError'));
-    }
-
-    signal.addEventListener('abort', handleAbort, { once: true });
-  });
+    this.name = 'ApiError';
+    this.status = status;
+    this.retryAfter = retryAfter;
+  }
 }
 
-// Fetch JSON and retry HTTP 429 responses.
-async function getJSON<T>(url: URL, signal: AbortSignal): Promise<T> {
-  for (let attempt = 1; attempt <= 3; attempt++) {
-    const res = await fetch(url, { signal });
+// Fetch JSON and report API errors to TanStack Query.
+async function getJSON<T>(
+  url: URL,
+  signal: AbortSignal,
+): Promise<T> {
+  const res = await fetch(url, { signal });
 
-    if (res.status === 429) {
-      if (attempt === 3) {
-        throw new Error(
-          'The server is busy. Please try again later.',
-        );
-      }
+  if (!res.ok) {
+    const header = res.headers.get('Retry-After');
+    const seconds = header ? Number(header) : NaN;
 
-      const retryHeader = Number(res.headers.get('Retry-After'));
-
-      const seconds =
-        Number.isFinite(retryHeader) && retryHeader > 0
-          ? retryHeader
-          : 3;
-
-      await wait(seconds * 1000, signal);
-      continue;
-    }
-
-    if (!res.ok) {
-      throw new Error(`HTTP ${res.status}`);
-    }
-
-    return res.json() as Promise<T>;
+    throw new ApiError(
+      res.status,
+      Number.isFinite(seconds) && seconds > 0
+        ? seconds
+        : undefined,
+    );
   }
 
-  throw new Error('The server is busy. Please try again later.');
+  return res.json() as Promise<T>;
 }
 
 // Convert API data into a safe menu item.
@@ -147,6 +132,8 @@ export async function getItems(
 
     url.searchParams.set('customer', String(customer));
     url.searchParams.set('limit', '50');
+    
+    
 
     if (cursor) {
       url.searchParams.set('cursor', cursor);
