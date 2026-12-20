@@ -27,3 +27,12 @@ I faced some challenges with deployment and making React work alongside my exist
 ## Live Task – Campaign Feature
 
 Used AI for guidance and troubleshooting while implementing and testing the campaign feature.
+
+## E6 – AI Log
+
+I used AI for help with TanStack Query, API data fetching, caching and error handling. It also helped me understand the peer-testing requirements. I tested the features myself and checked that everything worked.
+
+
+## Final Project – AI Log
+
+I used ChatGPT occasionally during the  project when I needed guidance. It helped me understand the requirements, review my work and improve the project documentation. I also used it to check some parts of my code. I tested the application myself and made the final decisions.
