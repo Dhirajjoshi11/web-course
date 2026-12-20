@@ -68,6 +68,31 @@ export default function ItemPage({ onAdd }: ItemPageProps) {
         <button type="button" onClick={() => onAdd(item)}>
           Add to order
         </button>
+
+        {' '}
+
+        <button
+          type="button"
+          onClick={async () => {
+            if (navigator.share) {
+              try {
+                await navigator.share({
+                  title: name,
+                  text: `Check out ${name} at Leipomo-kahvila Voisilmä!`,
+                  url: window.location.href,
+                });
+              } catch (error) {
+                if (error instanceof Error && error.name !== 'AbortError') {
+                  console.error('Sharing failed:', error);
+                }
+              }
+            } else {
+              alert('Sharing is not supported on this device or browser.');
+            }
+          }}
+        >
+          Share item
+        </button>
       </p>
 
       <p>
